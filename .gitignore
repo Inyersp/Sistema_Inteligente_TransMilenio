@@ -1,0 +1,22 @@
+
+# Archivos temporales de Python
+__pycache__/
+*.py[cod]
+
+# Entornos virtuales
+venv/
+.venv/
+env/
+
+# Base de datos temporal
+*.db
+*.sqlite
+*.sqlite3
+
+# Datos GTFS originales
+datos/
+
+# Archivos temporales
+*.log
+.DS_Store
+Thumbs.db
