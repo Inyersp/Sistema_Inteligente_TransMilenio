@@ -1,0 +1,11 @@
+PRUEBAS FINALES DEL MODELO K-MEANS
+=============================================
+Registros analizados: 1100
+Numero de clusters: 2
+Coeficiente de silueta: 0.2908
+
+Distribucion de grupos:
+0    429
+1    671
+
+Todas las pruebas finalizaron correctamente.
