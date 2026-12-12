@@ -1,96 +1,58 @@
-# Sistema Inteligente de TransMilenio mediante Aprendizaje Supervisado
+ 
+# Sistema Inteligente de Análisis de Rutas de TransMilenio
 
 ## 1. Descripción del proyecto
 
-Este proyecto tiene como objetivo desarrollar un sistema inteligente capaz de clasificar rutas del sistema de transporte público de Bogotá mediante técnicas de aprendizaje automático supervisado.
+Este proyecto desarrolla un sistema inteligente utilizando técnicas de inteligencia artificial y aprendizaje automático para analizar información del sistema de transporte público TransMilenio de Bogotá, Colombia.
 
-Para su desarrollo se utilizan archivos de datos GTFS de TransMilenio y el lenguaje de programación Python. Se implementa un algoritmo de clasificación basado en Árboles de Decisión (*Decision Tree*), con el propósito de identificar el operador al que podría pertenecer una ruta según sus características.
+El proyecto integra tres enfoques:
 
-El proyecto también cuenta con un sistema de búsqueda de rutas mediante el algoritmo BFS desarrollado previamente.
+- **Búsqueda no informada:** implementación del algoritmo BFS (Breadth-First Search) para encontrar recorridos entre estaciones.
+- **Aprendizaje supervisado:** entrenamiento de un árbol de decisión para clasificar operadores de transporte.
+- **Aprendizaje no supervisado:** aplicación del algoritmo K-Means para agrupar rutas según sus características.
 
-## 2. Objetivo general
+## 2. Objetivos
 
-Desarrollar un modelo de aprendizaje supervisado que permita clasificar rutas del sistema TransMilenio utilizando información estructurada de los archivos GTFS.
+### Objetivo general
+
+Desarrollar un sistema inteligente que permita analizar información de TransMilenio mediante algoritmos de búsqueda y técnicas de aprendizaje automático.
+
+### Objetivos específicos
+
+- Procesar información GTFS del sistema de transporte.
+- Construir un grafo de estaciones y conexiones.
+- Implementar búsqueda de rutas mediante BFS.
+- Entrenar un modelo de clasificación supervisada.
+- Aplicar técnicas de agrupamiento no supervisado.
+- Evaluar los resultados mediante métricas y visualizaciones.
 
 ## 3. Fuentes de datos
 
-Se utilizan archivos GTFS que contienen información del sistema de transporte.
+El proyecto utiliza información del formato GTFS (General Transit Feed Specification), que contiene datos relacionados con rutas, viajes, operadores, estaciones y horarios del transporte público.
 
-Los principales archivos utilizados son:
+Entre los archivos utilizados se encuentran:
 
 - `routes.txt`: información de las rutas.
 - `trips.txt`: información de los viajes.
-- `stops.txt`: información de las estaciones y paradas.
+- `stops.txt`: estaciones y paradas.
+- `stop_times.txt`: horarios y secuencias de paradas.
 - `agency.txt`: información de los operadores.
+- `calendar.txt`: calendarios de servicio.
 
-A partir de estos archivos se construye un dataset de entrenamiento con 1.100 registros.
+Los archivos de gran tamaño, como `stop_times.txt` y `shapes.txt`, se mantienen fuera del repositorio mediante `.gitignore`.
 
-## 4. Tecnologías y herramientas
-
-- Python 3.13.
-- Visual Studio Code.
-- Pandas.
-- NumPy.
-- Scikit-learn.
-- Matplotlib.
-- Joblib.
-- Archivos GTFS.
-- SQLite.
-
-## 5. Preparación del dataset
-
-Se desarrolla un proceso de extracción y transformación de datos para construir el dataset utilizado por el modelo.
-
-Las variables utilizadas son:
-
-- `route_type`: tipo de ruta según GTFS.
-- `cantidad_viajes`: cantidad de viajes asociados a la ruta.
-- `cantidad_servicios`: cantidad de servicios asociados.
-- `tipo_codigo`: prefijo del código de la ruta.
-- `longitud_nombre`: longitud del nombre de la ruta.
-
-La variable objetivo es `operador`, que representa el operador al que pertenece cada ruta.
-
-El dataset final contiene 1.100 registros. Para el entrenamiento se utilizan 1.088 registros correspondientes a cuatro clases con suficientes ejemplos.
-
-## 6. Modelo de aprendizaje supervisado
-
-Se utiliza un algoritmo de Árbol de Decisión (`DecisionTreeClassifier`).
-
-El modelo se desarrolla mediante un pipeline que incorpora:
-
-- Preprocesamiento de variables categóricas.
-- Codificación mediante `OneHotEncoder`.
-- Integración de variables numéricas.
-- Clasificación mediante Árboles de Decisión.
-
-Posteriormente, se utiliza `GridSearchCV` para buscar los mejores hiperparámetros mediante validación cruzada de cinco particiones.
-
-Los mejores parámetros encontrados fueron:
-
-- Criterio: `entropy`.
-- Profundidad máxima: `None`.
-- Mínimo de muestras por hoja: `2`.
-
-## 7. Resultados obtenidos
-
-Después de optimizar el modelo, se obtuvieron los siguientes resultados sobre el conjunto de prueba:
-
-| Métrica | Resultado |
-|---|---:|
-| Exactitud (Accuracy) | 83,49 % |
-| F1 macro | 0,7615 |
-| Registros de entrenamiento | 870 |
-| Registros de prueba | 218 |
-
-La evaluación muestra que el modelo puede identificar patrones asociados a los operadores del sistema de transporte.
-
-La exactitud de 92,37 % obtenida al evaluar los 1.088 registros completos corresponde a una comprobación sobre datos que también participaron en el entrenamiento, por lo que no se utiliza como medida principal de rendimiento.
-
-## 8. Estructura del proyecto
+## 4. Estructura del proyecto
 
 ```text
 Sistema_Inteligente_TransMilenio/
+│
+├── datos/
+│   ├── routes.txt
+│   ├── trips.txt
+│   ├── stops.txt
+│   ├── agency.txt
+│   ├── calendar.txt
+│   └── dataset_entrenamiento.csv
 │
 ├── aprendizaje_supervisado/
 │   ├── preparar_dataset.py
@@ -99,94 +61,177 @@ Sistema_Inteligente_TransMilenio/
 │   ├── predecir_ruta.py
 │   └── pruebas_modelo.py
 │
-├── datos/
-│   ├── routes.txt
-│   ├── trips.txt
-│   ├── stops.txt
-│   ├── agency.txt
-│   └── dataset_entrenamiento.csv
+├── aprendizaje_no_supervisado/
+│   ├── preparar_datos.py
+│   ├── entrenar_kmeans.py
+│   ├── visualizar_clusters.py
+│   ├── pruebas_modelo.py
+│   ├── analizar_clusters.py
+│   └── validar_resultados.py
 │
 ├── resultados/
-│   ├── arbol_decision.png
-│   ├── matriz_confusion.png
-│   ├── matriz_confusion_optimizada.png
-│   ├── metricas.txt
-│   ├── metricas_optimizadas.txt
-│   ├── modelo_transmilenio.pkl
-│   └── pruebas_modelo.txt
+│   └── Resultados del aprendizaje supervisado
+│
+├── resultados_no_supervisados/
+│   └── Resultados del aprendizaje no supervisado
 │
 ├── main.py
+├── inspeccionar_datos.py
+├── inspeccionar_clases.py
 ├── README.md
-└── otros archivos del proyecto BFS
+└── .gitignore
 ```
 
-## 9. Instalación de dependencias
+## 5. Tecnologías utilizadas
 
-Se recomienda utilizar Python 3.13.
+- Python 3.13
+- Visual Studio Code
+- Pandas
+- NumPy
+- Scikit-learn
+- Matplotlib
+- Joblib
+- SQLite
+- Git y GitHub
 
-Instalar las bibliotecas necesarias mediante:
+## 6. Aprendizaje supervisado
+
+Se desarrolló un modelo de clasificación utilizando el algoritmo Árbol de Decisión (Decision Tree).
+
+El objetivo fue clasificar los operadores de transporte a partir de características relacionadas con las rutas y los servicios.
+
+### Características utilizadas
+
+- Tipo de ruta.
+- Cantidad de viajes.
+- Cantidad de servicios.
+- Tipo de código.
+- Longitud del nombre.
+
+La variable objetivo fue `operador`.
+
+### Resultados
+
+- Registros utilizados: 1.088.
+- Algoritmo: Árbol de Decisión.
+- Mejor configuración: criterio entropy y mínimo de dos registros por hoja.
+- Exactitud en el conjunto de prueba: 83,49 %.
+- F1 macro: 0,7615.
+
+Estos resultados corresponden a la evaluación del conjunto de prueba del modelo optimizado.
+
+## 7. Aprendizaje no supervisado
+
+Se implementó el algoritmo K-Means para encontrar agrupaciones de rutas con características similares, sin utilizar etiquetas previas durante el entrenamiento.
+
+### Preparación de los datos
+
+Se utilizaron 1.100 registros y cinco características:
+
+- `route_type`
+- `cantidad_viajes`
+- `cantidad_servicios`
+- `tipo_codigo`
+- `longitud_nombre`
+
+La columna `operador` fue excluida del entrenamiento y utilizada posteriormente únicamente para interpretar la composición de los grupos.
+
+### Algoritmo utilizado
+
+K-Means con dos clusters, seleccionado después de comparar configuraciones entre K=2 y K=10 mediante el coeficiente de silueta y el método del codo.
+
+### Resultados finales
+
+| Indicador | Resultado |
+|---|---:|
+| Registros analizados | 1.100 |
+| Número de clusters | 2 |
+| Cluster 0 | 429 rutas |
+| Cluster 1 | 671 rutas |
+| Coeficiente de silueta | 0,2908 |
+| Inercia | 2.896,43 |
+
+### Interpretación
+
+El primer grupo presenta un promedio de 44,72 viajes y 1,21 servicios por ruta.
+
+El segundo grupo presenta un promedio de 239,54 viajes y 2,88 servicios por ruta.
+
+Los resultados indican que el agrupamiento está relacionado principalmente con las diferencias en la cantidad de viajes y servicios.
+
+El coeficiente de silueta evidencia una separación moderada-baja entre los grupos, por lo que los resultados deben interpretarse considerando que existe cierto solapamiento.
+
+### Evaluación y visualización
+
+Se realizaron las siguientes pruebas:
+
+- Comparación de diferentes cantidades de clusters.
+- Evaluación mediante coeficiente de silueta.
+- Análisis del método del codo.
+- Visualización de agrupaciones mediante PCA.
+- Análisis de promedios y distribución de operadores.
+- Validación de registros y asignación de grupos.
+
+## 8. Instalación y ejecución
+
+### Requisitos
+
+Tener instalado Python y las siguientes bibliotecas:
 
 ```bash
 pip install pandas numpy scikit-learn matplotlib joblib
 ```
 
-## 10. Ejecución del proyecto
-
-Ejecutar los siguientes comandos desde la carpeta principal:
-
-Preparar el dataset:
+### Ejecutar el sistema de búsqueda
 
 ```bash
-python aprendizaje_supervisado/preparar_dataset.py
+python main.py
 ```
 
-Entrenar el modelo inicial:
+### Ejecutar el aprendizaje supervisado
+
+Consultar los programas de la carpeta:
+
+```text
+aprendizaje_supervisado/
+```
+
+### Ejecutar el aprendizaje no supervisado
+
+Ejecutar los archivos en el siguiente orden:
 
 ```bash
-python aprendizaje_supervisado/entrenar_modelo.py
+python aprendizaje_no_supervisado/preparar_datos.py
+
+python aprendizaje_no_supervisado/entrenar_kmeans.py
+
+python aprendizaje_no_supervisado/visualizar_clusters.py
+
+python aprendizaje_no_supervisado/pruebas_modelo.py
+
+python aprendizaje_no_supervisado/analizar_clusters.py
+
+python aprendizaje_no_supervisado/validar_resultados.py
 ```
 
-Optimizar el modelo:
+Los resultados se almacenan en:
 
-```bash
-python aprendizaje_supervisado/optimizar_modelo.py
+```text
+resultados_no_supervisados/
 ```
 
-Realizar predicciones:
+## 9. Repositorio
 
-```bash
-python aprendizaje_supervisado/predecir_ruta.py
-```
+Código fuente y resultados del proyecto:
 
-Ejecutar las pruebas:
+https://github.com/Inyersp/Sistema_Inteligente_TransMilenio
 
-```bash
-python aprendizaje_supervisado/pruebas_modelo.py
-```
+## 10. Conclusiones
 
-## 11. Limitaciones del modelo
+El desarrollo permitió aplicar diferentes técnicas de inteligencia artificial al análisis de información del sistema de transporte TransMilenio.
 
-El modelo actual clasifica únicamente cuatro operadores:
+La búsqueda BFS permitió trabajar con conexiones entre estaciones, mientras que el aprendizaje supervisado permitió desarrollar un modelo de clasificación de operadores.
 
-- Transmilenio-Alimentadores.
-- Transmilenio-Dual.
-- Transmilenio-Troncal.
-- Zonal-Urbano.
+Por otra parte, el algoritmo K-Means permitió identificar dos grupos de rutas con diferencias en sus características operativas, especialmente en la cantidad de viajes y servicios.
 
-Las otras tres categorías originales no se incluyen en el entrenamiento debido a la cantidad reducida de registros disponibles.
-
-Los resultados corresponden a un ejercicio académico y no garantizan la clasificación correcta de todas las rutas del sistema en condiciones reales.
-
-## 12. Conclusiones
-
-El desarrollo permitió aplicar técnicas de aprendizaje automático supervisado a información del sistema de transporte público de Bogotá.
-
-Mediante el uso de Python y Scikit-learn se construyó un modelo de clasificación basado en Árboles de Decisión, se optimizaron sus parámetros y se realizaron pruebas de predicción.
-
-El modelo optimizado alcanzó una exactitud del 83,49 % sobre los datos de prueba, demostrando la utilidad de las técnicas de aprendizaje supervisado para analizar y clasificar información del transporte público.
-
-## 13. Enlaces del proyecto
-
-- Repositorio GitHub: pendiente de publicación.
-- Video de sustentación: pendiente de publicación.
-- Mapa conceptual: pendiente de elaboración.
+Finalmente, el proyecto permitió integrar procesamiento de datos, algoritmos de búsqueda, aprendizaje automático, evaluación de modelos y visualización de resultados utilizando Python.
