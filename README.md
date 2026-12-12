@@ -1,85 +1,192 @@
-# Sistema Inteligente de Planificación de Rutas para TransMilenio
+# Sistema Inteligente de TransMilenio mediante Aprendizaje Supervisado
 
-## Descripción
+## 1. Descripción del proyecto
 
-Aplicación desarrollada en Python que utiliza el algoritmo de búsqueda en anchura (BFS) para encontrar recorridos entre estaciones de TransMilenio de Bogotá.
+Este proyecto tiene como objetivo desarrollar un sistema inteligente capaz de clasificar rutas del sistema de transporte público de Bogotá mediante técnicas de aprendizaje automático supervisado.
 
-El sistema utiliza información GTFS para construir un grafo de conexiones entre estaciones y permite consultar rutas mediante una interfaz de consola.
+Para su desarrollo se utilizan archivos de datos GTFS de TransMilenio y el lenguaje de programación Python. Se implementa un algoritmo de clasificación basado en Árboles de Decisión (*Decision Tree*), con el propósito de identificar el operador al que podría pertenecer una ruta según sus características.
 
-## Objetivo
+El proyecto también cuenta con un sistema de búsqueda de rutas mediante el algoritmo BFS desarrollado previamente.
 
-Implementar un sistema de planificación de rutas mediante técnicas de búsqueda en grafos, facilitando la consulta de recorridos entre estaciones.
+## 2. Objetivo general
 
-## Tecnologías utilizadas
+Desarrollar un modelo de aprendizaje supervisado que permita clasificar rutas del sistema TransMilenio utilizando información estructurada de los archivos GTFS.
 
-- Python 3.13
-- Visual Studio Code
-- SQLite
-- JSON
-- Datos GTFS
-- Algoritmo BFS
-- Biblioteca unittest
+## 3. Fuentes de datos
 
-## Estructura del proyecto
+Se utilizan archivos GTFS que contienen información del sistema de transporte.
+
+Los principales archivos utilizados son:
+
+- `routes.txt`: información de las rutas.
+- `trips.txt`: información de los viajes.
+- `stops.txt`: información de las estaciones y paradas.
+- `agency.txt`: información de los operadores.
+
+A partir de estos archivos se construye un dataset de entrenamiento con 1.100 registros.
+
+## 4. Tecnologías y herramientas
+
+- Python 3.13.
+- Visual Studio Code.
+- Pandas.
+- NumPy.
+- Scikit-learn.
+- Matplotlib.
+- Joblib.
+- Archivos GTFS.
+- SQLite.
+
+## 5. Preparación del dataset
+
+Se desarrolla un proceso de extracción y transformación de datos para construir el dataset utilizado por el modelo.
+
+Las variables utilizadas son:
+
+- `route_type`: tipo de ruta según GTFS.
+- `cantidad_viajes`: cantidad de viajes asociados a la ruta.
+- `cantidad_servicios`: cantidad de servicios asociados.
+- `tipo_codigo`: prefijo del código de la ruta.
+- `longitud_nombre`: longitud del nombre de la ruta.
+
+La variable objetivo es `operador`, que representa el operador al que pertenece cada ruta.
+
+El dataset final contiene 1.100 registros. Para el entrenamiento se utilizan 1.088 registros correspondientes a cuatro clases con suficientes ejemplos.
+
+## 6. Modelo de aprendizaje supervisado
+
+Se utiliza un algoritmo de Árbol de Decisión (`DecisionTreeClassifier`).
+
+El modelo se desarrolla mediante un pipeline que incorpora:
+
+- Preprocesamiento de variables categóricas.
+- Codificación mediante `OneHotEncoder`.
+- Integración de variables numéricas.
+- Clasificación mediante Árboles de Decisión.
+
+Posteriormente, se utiliza `GridSearchCV` para buscar los mejores hiperparámetros mediante validación cruzada de cinco particiones.
+
+Los mejores parámetros encontrados fueron:
+
+- Criterio: `entropy`.
+- Profundidad máxima: `None`.
+- Mínimo de muestras por hoja: `2`.
+
+## 7. Resultados obtenidos
+
+Después de optimizar el modelo, se obtuvieron los siguientes resultados sobre el conjunto de prueba:
+
+| Métrica | Resultado |
+|---|---:|
+| Exactitud (Accuracy) | 83,49 % |
+| F1 macro | 0,7615 |
+| Registros de entrenamiento | 870 |
+| Registros de prueba | 218 |
+
+La evaluación muestra que el modelo puede identificar patrones asociados a los operadores del sistema de transporte.
+
+La exactitud de 92,37 % obtenida al evaluar los 1.088 registros completos corresponde a una comprobación sobre datos que también participaron en el entrenamiento, por lo que no se utiliza como medida principal de rendimiento.
+
+## 8. Estructura del proyecto
 
 ```text
 Sistema_Inteligente_TransMilenio/
 │
-├── datos/
-├── auxiliares/
-├── prototipo/
+├── aprendizaje_supervisado/
+│   ├── preparar_dataset.py
+│   ├── entrenar_modelo.py
+│   ├── optimizar_modelo.py
+│   ├── predecir_ruta.py
+│   └── pruebas_modelo.py
 │
-├── construir_grafo.py
-├── conocimiento_gtfs.py
-├── busqueda_gtfs.py
+├── datos/
+│   ├── routes.txt
+│   ├── trips.txt
+│   ├── stops.txt
+│   ├── agency.txt
+│   └── dataset_entrenamiento.csv
+│
+├── resultados/
+│   ├── arbol_decision.png
+│   ├── matriz_confusion.png
+│   ├── matriz_confusion_optimizada.png
+│   ├── metricas.txt
+│   ├── metricas_optimizadas.txt
+│   ├── modelo_transmilenio.pkl
+│   └── pruebas_modelo.txt
+│
 ├── main.py
-├── pruebas_gtfs.py
-├── grafo_transmilenio.json
-└── README.md
+├── README.md
+└── otros archivos del proyecto BFS
 ```
 
-## Instalación y ejecución
+## 9. Instalación de dependencias
 
-### Requisitos
+Se recomienda utilizar Python 3.13.
 
-- Python 3.13 instalado.
-- Visual Studio Code.
-- Archivos de datos GTFS del proyecto.
-
-### Ejecutar el sistema
-
-Desde la terminal, ubicada en la carpeta principal del proyecto, ejecutar:
+Instalar las bibliotecas necesarias mediante:
 
 ```bash
-python main.py
+pip install pandas numpy scikit-learn matplotlib joblib
 ```
 
-### Ejecutar las pruebas
+## 10. Ejecución del proyecto
+
+Ejecutar los siguientes comandos desde la carpeta principal:
+
+Preparar el dataset:
 
 ```bash
-python pruebas_gtfs.py
+python aprendizaje_supervisado/preparar_dataset.py
 ```
 
-## Funcionamiento
+Entrenar el modelo inicial:
 
-1. El usuario selecciona una estación de origen.
-2. Selecciona una estación de destino.
-3. El algoritmo BFS busca un recorrido en el grafo.
-4. El sistema muestra las estaciones del recorrido.
-5. Se presentan los servicios registrados para cada conexión.
+```bash
+python aprendizaje_supervisado/entrenar_modelo.py
+```
 
-## Resultados de las pruebas
+Optimizar el modelo:
 
-El sistema cuenta con siete pruebas automáticas que verifican la búsqueda de rutas, la validación de conexiones, las estaciones inexistentes y las estaciones sin conexiones.
+```bash
+python aprendizaje_supervisado/optimizar_modelo.py
+```
 
-**Resultado obtenido: 7 pruebas aprobadas.**
+Realizar predicciones:
 
-## Limitaciones
+```bash
+python aprendizaje_supervisado/predecir_ruta.py
+```
 
-La versión actual trabaja con un grafo que contiene 144 nodos con conexiones y 773 conexiones dirigidas únicas. Por tanto, no representa todavía la totalidad de la red.
+Ejecutar las pruebas:
 
-El algoritmo BFS encuentra un recorrido con el menor número de conexiones del grafo, pero no calcula el menor tiempo de viaje ni optimiza los transbordos.
+```bash
+python aprendizaje_supervisado/pruebas_modelo.py
+```
 
-## Autor
+## 11. Limitaciones del modelo
 
-Proyecto académico desarrollado como ejercicio de aplicación de algoritmos de búsqueda e inteligencia artificial.
+El modelo actual clasifica únicamente cuatro operadores:
+
+- Transmilenio-Alimentadores.
+- Transmilenio-Dual.
+- Transmilenio-Troncal.
+- Zonal-Urbano.
+
+Las otras tres categorías originales no se incluyen en el entrenamiento debido a la cantidad reducida de registros disponibles.
+
+Los resultados corresponden a un ejercicio académico y no garantizan la clasificación correcta de todas las rutas del sistema en condiciones reales.
+
+## 12. Conclusiones
+
+El desarrollo permitió aplicar técnicas de aprendizaje automático supervisado a información del sistema de transporte público de Bogotá.
+
+Mediante el uso de Python y Scikit-learn se construyó un modelo de clasificación basado en Árboles de Decisión, se optimizaron sus parámetros y se realizaron pruebas de predicción.
+
+El modelo optimizado alcanzó una exactitud del 83,49 % sobre los datos de prueba, demostrando la utilidad de las técnicas de aprendizaje supervisado para analizar y clasificar información del transporte público.
+
+## 13. Enlaces del proyecto
+
+- Repositorio GitHub: pendiente de publicación.
+- Video de sustentación: pendiente de publicación.
+- Mapa conceptual: pendiente de elaboración.

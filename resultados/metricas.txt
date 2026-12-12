@@ -1,0 +1,17 @@
+RESULTADOS DEL MODELO
+
+Registros utilizados: 1088
+Entrenamiento: 870
+Prueba: 218
+Accuracy: 0.6330
+
+                            precision    recall  f1-score   support
+
+Transmilenio-Alimentadores       0.46      0.92      0.61        37
+         Transmilenio-Dual       0.16      1.00      0.28         6
+      Transmilenio-Troncal       0.76      0.79      0.78        24
+              Zonal-Urbano       0.96      0.52      0.68       151
+
+                  accuracy                           0.63       218
+                 macro avg       0.59      0.81      0.59       218
+              weighted avg       0.83      0.63      0.67       218

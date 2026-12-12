@@ -8,15 +8,19 @@ venv/
 .venv/
 env/
 
-# Base de datos temporal
+# Bases de datos temporales
 *.db
 *.sqlite
 *.sqlite3
 
-# Datos GTFS originales
-datos/
+# Datos GTFS originales pesados
+datos/stop_times.txt
+datos/shapes.txt
 
-# Archivos temporales
+# Otros archivos temporales
 *.log
 .DS_Store
 Thumbs.db
+
+# Archivos de sistema
+desktop.ini

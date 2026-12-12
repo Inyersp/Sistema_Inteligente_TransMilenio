@@ -1,0 +1,23 @@
+INFORME DE PRUEBAS DEL MODELO
+=============================
+
+Registros evaluados: 1088
+Exactitud: 92.37%
+
+REPORTE DE CLASIFICACIÓN
+                            precision    recall  f1-score   support
+
+Transmilenio-Alimentadores       0.79      0.95      0.86       182
+         Transmilenio-Dual       0.78      0.90      0.84        31
+      Transmilenio-Troncal       0.90      0.99      0.94       121
+              Zonal-Urbano       0.98      0.91      0.94       754
+
+                  accuracy                           0.92      1088
+                 macro avg       0.86      0.94      0.89      1088
+              weighted avg       0.93      0.92      0.93      1088
+
+
+PRUEBAS CON DATOS DE EJEMPLO
+Prueba 1: Transmilenio-Dual
+Prueba 2: Zonal-Urbano
+Prueba 3: Transmilenio-Dual
